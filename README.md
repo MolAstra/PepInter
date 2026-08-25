@@ -1,5 +1,7 @@
 # PepInter
 
+The repo will be updated in this week. 
+
 This is the official implementation for the paper titled 'PepInter: Protein-peptide Interaction Representation Learning with Pretrained Protein Language Models'.
 
 ![](./assets/Framework.png)
