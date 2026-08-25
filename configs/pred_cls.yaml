@@ -35,7 +35,7 @@ trainer:
 
   callbacks:
     - _target_: lightning.pytorch.callbacks.RichProgressBar
-    - _target_: astra.lightning.pepinter.CSVWriterCallback
+    - _target_: pepinter.lightning.CSVWriterCallback
       save_dir: ${log_dir}/${name}/cls_pred_pthr
       filename: peppi_results.csv
 

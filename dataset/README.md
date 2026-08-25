@@ -20,9 +20,6 @@ The original dataset is obtained from [PDB](https://www.rcsb.org/), accessed in 
 
 Yielding a final dataset of 17,054 protein-peptide pairs.
 
-The distribution of the dataset is as follows:
-![PepInterDB](./pepinter_cls.png)
-
 
 ## PepInter_aff - - PepAffDB
 
@@ -39,6 +36,6 @@ The affinity dataset is obtained from several sources:
 
 After remove the redundant protein-peptide pairs, the final dataset contains 3,670 high-quality protein-peptide pairs with experimental binding affinity values.
 
-The distribution of the dataset is as follows:
+The distribution of the ProtFragDB and PepAffDB dataset is as follows:
 
-![PepAffDB](./pepinter_aff.png)
+![PepAffDB](./data_analysis_data.png)

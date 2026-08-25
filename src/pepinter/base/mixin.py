@@ -3,9 +3,9 @@ from abc import ABC, abstractmethod
 from typing import Any, List
 import torch.nn.functional as F
 
-from astra.models.pepclip.configuration_pepclip import PepCLIPConfig
-from astra.models.pepclip.modeling_pepclip import ESMCForCLIP
-from astra.tokenizers.esm import ESMSeqTokenizer
+from pepinter.esmc.configuration_esmc import ESMCConfig
+# from pepinter.esmc.modeling_esmc import ESMCForCLIP
+from pepinter.pepinter import ESMSeqTokenizer
 
 
 class GenMixin(ABC):
@@ -66,64 +66,3 @@ class GenMixin(ABC):
         probs = F.softmax(values, dim=-1)
         idx = torch.multinomial(probs, num_samples=1).item()
         return indices[idx].item()
-
-
-class CLIPMixin:
-    @torch.no_grad()
-    def retrieve(
-        self,
-        query: str,
-        candidates: list[str],
-        topk: int = 10,
-        retrieval_direction: str = "pep",  # "pep" = prot->pep, "prot" = pep->prot
-        batch_size: int = 64,
-    ) -> list[tuple[str, float]]:
-        assert retrieval_direction in ["pep", "prot"], "Invalid retrieval direction"
-
-        queries = [query] * len(candidates)
-        if retrieval_direction == "prot":
-            queries, candidates = candidates, queries
-
-        sims = self.cal_similarity(
-            prot_seq=queries,
-            pep_seq=candidates,
-            retrieval_direction=retrieval_direction,
-            batch_size=batch_size,
-        )
-
-        sims = sims[0]  # (N,)
-        topk_vals, topk_indices = sims.topk(k=topk)
-        return [
-            (candidates[i], topk_vals[j].item()) for j, i in enumerate(topk_indices)
-        ]
-
-    @classmethod
-    def from_huggingface(cls, model_dir: str, device: str = "cuda"):
-        model_config = PepCLIPConfig.from_pretrained(model_dir)
-        tokenizer = ESMSeqTokenizer()
-        hf_model = ESMCForCLIP.from_pretrained(model_dir)
-        model = cls(
-            model_args=model_config.to_dict(),
-            tokenizer=tokenizer,
-            compile_model=False,
-        )
-        model.model = hf_model.to(device).eval()
-        model.tokenizer = tokenizer
-        return model
-
-    @classmethod
-    def from_lightning(
-        cls, checkpoint_path: str, device: str = "cuda", strict: bool = True
-    ):
-        tokenizer = ESMSeqTokenizer()
-        model = cls.load_from_checkpoint(
-            checkpoint_path,
-            map_location="cpu",
-            strict=strict,
-            compile_model=False,
-            load_from_esmc=False,
-            tokenizer=tokenizer,
-        )
-        model.to(device).eval()
-        model.tokenizer = tokenizer
-        return model

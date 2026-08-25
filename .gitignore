@@ -100,3 +100,10 @@ _build/
 .unison
 *.ckpt
 tmp.ipynb
+TROUBLESHOOTING.md
+FILE_STRUCTURE.md
+SUMMARY.md
+predict.log
+FILES_ADDED.txt
+QUICKSTART.md
+.claude

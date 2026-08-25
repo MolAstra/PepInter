@@ -1,10 +1,8 @@
 # PepInter
 
-The repo will be updated in this week. 
+This is the official implementation for the paper titled 'A sequence-based deep learning framework (PepInter) for protein–peptide interaction representation learning with pretrained protein language models'.
 
-This is the official implementation for the paper titled 'PepInter: Protein-peptide Interaction Representation Learning with Pretrained Protein Language Models'.
-
-![](./assets/Framework.png)
+![](./assets/Framework.jpg)
 
 ## Setups
 
@@ -29,18 +27,18 @@ pip install -e ".[serve]"  # [Optinal] for sever deployment
 - The raw data `PepAffDB` will coming soon.
 
 
-```bash
-# affinity, cls
+## Usage
+```
 pepinter predict \
     --input_path example_input.csv \
     --output_path ./pred_cls.csv \
     --task "cls" \
     --model_path ./ckpt/pepinter_cls_step741516.ckpt \
     --seed 42 \
-    --gpus 2
+    --gpus 1
 ```
 
-## Webserver
+## Datasets and Model Checkpoints
 
 - [PepInter Webserver](https://molastra.com/projects/pepinter)
 
@@ -54,6 +52,5 @@ pepinter predict \
 
 ## Citaion
 
-```bash
+Zhan, Xinke, Silong Zhai, Tiantao Liu, Shaolong Lin, Tao Bi, Bingwen Zhu, and Shirley WI Siu. "A sequence-based deep learning framework (PepInter) for protein–peptide interaction representation learning with pretrained protein language models." Communications Chemistry (2026).
 
-```

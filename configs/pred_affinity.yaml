@@ -35,7 +35,7 @@ trainer:
 
   callbacks:
     - _target_: lightning.pytorch.callbacks.RichProgressBar
-    - _target_: astra.lightning.pepinter.CSVWriterCallbackForAffinity
+    - _target_: pepinter.lightning.CSVWriterCallbackForAffinity
       save_dir: ${log_dir}/${name}/affinity_pred
       filename: pepinter_affinity_results.csv
 

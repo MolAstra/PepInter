@@ -971,7 +971,20 @@ class CSVWriterCallback(L.Callback):
         self._collect_batch_outputs(outputs, batch)
 
     def on_predict_epoch_end(self, trainer, pl_module):
-        self._write_to_csv()
+        if trainer.world_size > 1:
+            import torch.distributed as dist
+            all_records = [None] * trainer.world_size
+            dist.all_gather_object(all_records, self._records)
+
+            if trainer.is_global_zero:
+                merged_records = []
+                for records in all_records:
+                    merged_records.extend(records)
+                self._records = merged_records
+                self._write_to_csv()
+        else:
+            self._write_to_csv()
+
         self._records.clear()
 
 

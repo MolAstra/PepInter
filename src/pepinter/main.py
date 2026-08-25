@@ -3,6 +3,13 @@ import lightning as L
 from pathlib import Path
 from loguru import logger
 
+import sys
+sys.path.insert(0, str(Path(__file__).parent.parent))
+try:
+    import astra
+except ImportError:
+    pass
+
 from .pepinter import ESMSeqTokenizer
 from .lightning import (
     PepInterForClassification,
@@ -38,10 +45,14 @@ def predict(input_path, output_path, model_path, task, seed, gpus):
     assert model_path.exists(), f"Model path {model_path} does not exist"
 
     tokenizer = ESMSeqTokenizer()
+    default_model_args = {"num_labels": 1}
+
     if task == "cls":
         pepinter = PepInterForClassification.load_from_checkpoint(
             checkpoint_path=model_path,
             tokenizer=tokenizer,
+            model_args=default_model_args,
+            load_from_esmc=False,
             strict=False,
             weights_only=False,
             map_location="cpu",
@@ -60,6 +71,7 @@ def predict(input_path, output_path, model_path, task, seed, gpus):
         pepinter = PepInterForAffinity.load_from_checkpoint(
             checkpoint_path=model_path,
             tokenizer=tokenizer,
+            load_from_esmc=False,
             strict=False,
             weights_only=False,
             map_location="cpu",
